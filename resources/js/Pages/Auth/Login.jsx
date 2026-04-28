@@ -4,7 +4,7 @@ import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 
 export default function Login({ status, canResetPassword }) {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -95,6 +95,19 @@ export default function Login({ status, canResetPassword }) {
                     </PrimaryButton>
                 </div>
             </form>
+
+            <div className="mt-6 border-t pt-6">
+                <button
+                    type="button"
+                    onClick={() => router.post('/demo-login')}
+                    className="w-full rounded-md border border-dashed border-gray-300 bg-gray-50 px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-400 hover:bg-gray-100"
+                >
+                    Try Demo Account →
+                </button>
+                <p className="mt-2 text-center text-xs text-gray-500">
+                    No signup. Explore with realistic seed data.
+                </p>
+            </div>
         </GuestLayout>
     );
 }
