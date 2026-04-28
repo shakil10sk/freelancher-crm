@@ -12,6 +12,7 @@ import {
     X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import ApplicationLogo from '@/Components/ApplicationLogo';
 
 const NAV_ITEMS = [
     { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, match: 'dashboard' },
@@ -43,8 +44,9 @@ export default function AuthenticatedLayout({ children }) {
         <div className="min-h-screen bg-muted/30">
             {/* Mobile top bar */}
             <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 md:hidden">
-                <Link href="/dashboard" className="font-semibold">
-                    FreelanceHub
+                <Link href="/dashboard" className="inline-flex items-center gap-2 font-semibold">
+                    <ApplicationLogo className="scale-75" />
+                    <span>FreelanceHub</span>
                 </Link>
                 <button
                     onClick={() => setMobileOpen((s) => !s)}
@@ -64,8 +66,12 @@ export default function AuthenticatedLayout({ children }) {
                     )}
                 >
                     <div className="flex h-16 items-center border-b px-6">
-                        <Link href="/dashboard" className="text-lg font-bold tracking-tight">
-                            FreelanceHub
+                        <Link
+                            href="/dashboard"
+                            className="inline-flex items-center gap-2 text-lg font-bold tracking-tight"
+                        >
+                            <ApplicationLogo />
+                            <span>FreelanceHub</span>
                         </Link>
                     </div>
                     <nav className="flex flex-col gap-1 p-4">
